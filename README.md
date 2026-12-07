@@ -1,2 +1,18 @@
-# frontend-advent
-An advent calendar featuring 24 HTML, CSS and JavaScript challenges for curious frontend developers.
+# Advent of Frontend 🎄
+
+An advent calendar for frontend developers featuring 24 HTML, CSS and JavaScript challenges. One door, one riddle, one little thing to learn every day until Christmas.
+
+## Demo
+
+https://georapbox.github.io/advent-of-frontend/
+
+## Local development
+
+Run `npm start` to start a local development server.
+
+## License & Credits
+
+[MIT](./LICENSE).
+
+Powered by [11ty Advent Calendar](https://advent-calendar.11ty.dev/),
+also licensed under MIT.

@@ -1,0 +1,124 @@
+{
+  "doors": [
+    {
+      "day": 1,
+      "unlock": "2026-12-01T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">HTML · Day 01</p><h2>The external gift</h2><p>Which form is submitted when this button is clicked?</p><pre><code>&lt;form id=&quot;a&quot;&gt;&lt;/form&gt;\n&lt;form id=&quot;b&quot;&gt;\n  &lt;button form=&quot;a&quot;&gt;Send&lt;/button&gt;\n&lt;/form&gt;</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>Form a. The explicit form attribute overrides the ancestor form association for this button.</p></details></article>"
+    },
+    {
+      "day": 2,
+      "unlock": "2026-12-02T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">CSS · Day 02</p><h2>The layered snowball</h2><p>What color is the text, assuming normal author declarations?</p><pre><code>@layer base, theme;\n@layer theme { p { color: green; } }\n@layer base { #gift { color: red; } }\np { color: gold; }</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>Gold. Unlayered normal author declarations outrank layered normal declarations, before specificity is compared.</p></details></article>"
+    },
+    {
+      "day": 3,
+      "unlock": "2026-12-03T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">JavaScript · Day 03</p><h2>The frozen wishlist</h2><p>Does this throw in strict mode, and what is printed?</p><pre><code>&quot;use strict&quot;;\nconst gift = Object.freeze({ items: [] });\ngift.items.push(&quot;star&quot;);\nconsole.log(gift.items.length);</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>No exception; 1 is printed. Object.freeze is shallow, so the nested array remains mutable.</p></details></article>"
+    },
+    {
+      "day": 4,
+      "unlock": "2026-12-04T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">HTML · Day 04</p><h2>The invisible submitter</h2><p>What entries does this produce?</p><pre><code>&lt;form id=&quot;f&quot;&gt;\n  &lt;input name=&quot;gift&quot; value=&quot;book&quot; readonly&gt;\n  &lt;input name=&quot;price&quot; value=&quot;10&quot; disabled&gt;\n  &lt;button name=&quot;action&quot; value=&quot;send&quot;&gt;Send&lt;/button&gt;\n&lt;/form&gt;\n&lt;script&gt;\n  console.log([...new FormData(document.querySelector(&quot;#f&quot;))]);\n&lt;/script&gt;</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>Only [&quot;gift&quot;, &quot;book&quot;]. Readonly controls are included, disabled controls are excluded, and no submitter was passed to FormData.</p></details></article>"
+    },
+    {
+      "day": 5,
+      "unlock": "2026-12-05T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">CSS · Day 05</p><h2>The stubborn sleigh</h2><p>Why can the flex item overflow despite flex: 1?</p><pre><code>.row { display: flex; width: 240px; }\n.item { flex: 1; }\n/* .item contains a long unbreakable word */</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>The automatic minimum inline size of a non-scrollable flex item can be its min-content size. Set min-inline-size: 0 on the item to allow shrinking, and handle the text overflow separately.</p></details></article>"
+    },
+    {
+      "day": 6,
+      "unlock": "2026-12-06T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">JavaScript · Day 06</p><h2>The microtask workshop</h2><p>What is the output order in a browser?</p><pre><code>Promise.resolve().then(() =&gt; {\n  console.log(&quot;A&quot;);\n  queueMicrotask(() =&gt; console.log(&quot;C&quot;));\n});\nqueueMicrotask(() =&gt; console.log(&quot;B&quot;));\nconsole.log(&quot;D&quot;);</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>D, A, B, C. Microtasks execute in queue order; the microtask added by A goes behind B.</p></details></article>"
+    },
+    {
+      "day": 7,
+      "unlock": "2026-12-07T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">HTML · Day 07</p><h2>The hidden invitation</h2><p>Can the link receive focus or be activated by a user? Is aria-hidden equivalent?</p><pre><code>&lt;section inert&gt;\n  &lt;a href=&quot;/party&quot;&gt;Join the party&lt;/a&gt;\n&lt;/section&gt;</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>No. Inert suppresses user interaction and focus for the subtree and removes it from accessibility exposure. aria-hidden alone does not prevent focus or clicks.</p></details></article>"
+    },
+    {
+      "day": 8,
+      "unlock": "2026-12-08T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">CSS · Day 08</p><h2>The disappearing color</h2><p>What is the computed color, assuming the parent has color: green?</p><pre><code>.gift {\n  color: red;\n  --ink: 20px;\n  color: var(--ink, blue);\n}</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>Green. The variable exists, so the fallback is not used. The winning declaration is invalid at computed-value time; color is inherited rather than reverting to red.</p></details></article>"
+    },
+    {
+      "day": 9,
+      "unlock": "2026-12-09T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">JavaScript · Day 09</p><h2>The copied presents</h2><p>What are the two logged values?</p><pre><code>const a = [{ name: &quot;book&quot; }];\nconst b = [...a];\nb[0].name = &quot;star&quot;;\nb.push({ name: &quot;bell&quot; });\nconsole.log(a[0].name, a.length);</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>star, 1. Spread copies the array structure but preserves references to its elements.</p></details></article>"
+    },
+    {
+      "day": 10,
+      "unlock": "2026-12-10T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">HTML · Day 10</p><h2>The silent form</h2><p>Which call performs validation and fires the submit event, assuming a valid form and no cancellation?</p><pre><code>form.submit();\nform.requestSubmit();</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>requestSubmit() behaves like a submission initiated by a submit button, performing constraint validation and firing submit on success. submit() bypasses both. Consider each call independently.</p></details></article>"
+    },
+    {
+      "day": 11,
+      "unlock": "2026-12-11T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">CSS · Day 11</p><h2>The trapped ornament</h2><p>Can the ornament appear above the sibling, assuming they overlap?</p><pre><code>.parent { position: relative; z-index: 1; }\n.ornament { position: absolute; z-index: 9999; }\n.sibling { position: relative; z-index: 2; }\n/* ornament is inside parent; sibling is outside parent */</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>No, assuming parent and sibling share a stacking context. The parent creates a stacking context painted below the sibling; its descendant cannot escape it with a higher z-index.</p></details></article>"
+    },
+    {
+      "day": 12,
+      "unlock": "2026-12-12T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">JavaScript · Day 12</p><h2>The missing return</h2><p>What value is logged?</p><pre><code>Promise.resolve(2)\n  .then(n =&gt; { n * 3; })\n  .then(n =&gt; n ?? 10)\n  .then(console.log);</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>10. The first callback has a block body but no return, so its result is undefined. Nullish coalescing replaces that with 10.</p></details></article>"
+    },
+    {
+      "day": 13,
+      "unlock": "2026-12-13T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">HTML · Day 13</p><h2>The parsed surprise</h2><p>Where does the inner div end up in the parsed DOM?</p><pre><code>&lt;p&gt;Before&lt;div&gt;Gift&lt;/div&gt;After&lt;/p&gt;</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>The parser closes the p before the div. The div becomes a sibling, After is a text node outside the original p, and the unmatched closing p produces an empty p in ordinary body parsing.</p></details></article>"
+    },
+    {
+      "day": 14,
+      "unlock": "2026-12-14T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">CSS · Day 14</p><h2>The specificity-free wreath</h2><p>Which color wins, assuming equal origin, importance and layer?</p><pre><code>p.gift { color: red; }\n:where(#tree) .gift { color: green; }\n/* &lt;div id=&quot;tree&quot;&gt;&lt;p class=&quot;gift&quot;&gt;Hi&lt;/p&gt;&lt;/div&gt; */</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>Red. Both selectors match, but :where() contributes zero specificity. p.gift has one class and one type selector, while the other selector has only one class worth of specificity.</p></details></article>"
+    },
+    {
+      "day": 15,
+      "unlock": "2026-12-15T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">JavaScript · Day 15</p><h2>The missing array slots</h2><p>What is printed?</p><pre><code>const a = Array(3);\nconsole.log(a.map(() =&gt; 1).length);\nconsole.log([...a].map(() =&gt; 1));</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>3, then [1, 1, 1]. map skips empty slots but preserves array length. The array iterator used by spread yields undefined for holes, creating actual elements.</p></details></article>"
+    },
+    {
+      "day": 16,
+      "unlock": "2026-12-16T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">HTML · Day 16</p><h2>The modal workshop</h2><p>Why can the dialog appear above the overlay despite its lower z-index?</p><pre><code>&lt;div style=&quot;position:fixed;z-index:999999&quot;&gt;Overlay&lt;/div&gt;\n&lt;dialog id=&quot;gift&quot;&gt;Surprise!&lt;/dialog&gt;\n&lt;script&gt;\n  document.querySelector(&quot;#gift&quot;).showModal();\n&lt;/script&gt;</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>showModal() places the dialog in the top layer, which is painted above ordinary document stacking contexts. A huge z-index cannot outrank the top layer.</p></details></article>"
+    },
+    {
+      "day": 17,
+      "unlock": "2026-12-17T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">CSS · Day 17</p><h2>The important lights</h2><p>Which color wins?</p><pre><code>@layer base, theme;\n@layer base { p { color: red !important; } }\n@layer theme { p { color: green !important; } }\np { color: gold !important; }</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>Red. Important author declarations reverse the normal layer order: earlier layers outrank later layers, and layered important declarations outrank unlayered important declarations.</p></details></article>"
+    },
+    {
+      "day": 18,
+      "unlock": "2026-12-18T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">JavaScript · Day 18</p><h2>The rejected delivery</h2><p>Does the catch block run for an HTTP 404 response?</p><pre><code>try {\n  const res = await fetch(&quot;/missing&quot;);\n  console.log(res.status);\n} catch {\n  console.log(&quot;failed&quot;);\n}</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>Not for a normal HTTP 404 response. fetch fulfills with a Response and logs 404. Check res.ok or res.status and throw explicitly if needed. Network failures can reject the promise.</p></details></article>"
+    },
+    {
+      "day": 19,
+      "unlock": "2026-12-19T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">HTML · Day 19</p><h2>The template gift</h2><p>Does the document query find the button?</p><pre><code>&lt;template id=&quot;gift&quot;&gt;\n  &lt;button id=&quot;open&quot;&gt;Open&lt;/button&gt;\n&lt;/template&gt;\n&lt;script&gt;\n  console.log(document.querySelector(&quot;#open&quot;));\n&lt;/script&gt;</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>No, it returns null. Template contents live in a separate DocumentFragment accessible via template.content, not in the document tree. Clone or import the content to render it.</p></details></article>"
+    },
+    {
+      "day": 20,
+      "unlock": "2026-12-20T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">CSS · Day 20</p><h2>The grid that refuses to shrink</h2><p>Why might the first column overflow the grid?</p><pre><code>.grid {\n  display: grid;\n  width: 300px;\n  grid-template-columns: 1fr 1fr;\n}\n/* first cell contains a very long unbreakable word */</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>A bare 1fr track has an automatic minimum (effectively minmax(auto, 1fr)). Use minmax(0, 1fr) for tracks that should shrink below their automatic minimum, and handle overflowing content separately.</p></details></article>"
+    },
+    {
+      "day": 21,
+      "unlock": "2026-12-21T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">JavaScript · Day 21</p><h2>The lost receiver</h2><p>What does the second call return?</p><pre><code>&quot;use strict&quot;;\nconst elf = {\n  name: &quot;Noel&quot;,\n  getName() { return this.name; }\n};\nconst get = elf.getName;\nconsole.log(elf.getName());\nconsole.log(get());</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>The first call logs Noel; the second throws TypeError because this is undefined in the detached strict-mode call. Bind the method or call it through elf.</p></details></article>"
+    },
+    {
+      "day": 22,
+      "unlock": "2026-12-22T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">HTML · Day 22</p><h2>The shadow delivery</h2><p>Can document.querySelector find the button after this runs?</p><pre><code>const host = document.createElement(&quot;div&quot;);\nconst root = host.attachShadow({ mode: &quot;open&quot; });\nroot.innerHTML = &quot;&lt;button id=gift&gt;Open&lt;/button&gt;&quot;;\ndocument.body.append(host);\nconsole.log(document.querySelector(&quot;#gift&quot;));</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>No, it returns null. Document selectors do not cross shadow boundaries, even for open roots. Use host.shadowRoot.querySelector(&quot;#gift&quot;).</p></details></article>"
+    },
+    {
+      "day": 23,
+      "unlock": "2026-12-23T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">CSS · Day 23</p><h2>The invisible container</h2><p>Why does position: fixed not necessarily pin this ornament to the viewport?</p><pre><code>.room { transform: translateX(0); }\n.ornament { position: fixed; top: 0; }\n/* ornament is inside room */</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>A non-none transform creates a containing block for fixed-position descendants. The ornament is positioned relative to the transformed ancestor rather than the viewport, even if the transform visually moves nothing.</p></details></article>"
+    },
+    {
+      "day": 24,
+      "unlock": "2026-12-24T00:00",
+      "html": "<article class=\"challenge\"><p class=\"topic\">JavaScript · Day 24</p><h2>The final gift race</h2><p>What is logged when all promises settle?</p><pre><code>const tasks = [\n  Promise.reject(&quot;coal&quot;),\n  Promise.resolve(&quot;gift&quot;)\n];\nPromise.allSettled(tasks).then(results =&gt; {\n  console.log(results.map(r =&gt; r.status));\n});</code></pre><details class=\"answer\"><summary>Reveal answer</summary><p>[&quot;rejected&quot;, &quot;fulfilled&quot;]. allSettled waits for every input and returns outcomes in input order, unlike Promise.all which rejects when an input rejects.</p></details></article>"
+    }
+  ]
+}
