@@ -12,7 +12,6 @@ Run `npm start` to start a local development server.
 
 ## License & Credits
 
-[MIT](./LICENSE).
+[The MIT License](./LICENSE)
 
-Powered by [11ty Advent Calendar](https://advent-calendar.11ty.dev/),
-also licensed under MIT.
+Powered by [11ty Advent Calendar](https://advent-calendar.11ty.dev/), also licensed under MIT.
